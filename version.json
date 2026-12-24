@@ -1,9 +1,9 @@
 {
- "numero": 3,
+ "numero": 4,
  "le": "2026-12-24",
- "note": "Voix sur Android par l'enregistreur du téléphone",
+ "note": "Voix sur PC et téléphone par la fenêtre du micro",
  "fichiers": {
-  "code-a-coller.txt": "d7a933b8169c307e0cd7845b523903351beb8d9fa2098754d8d1dfddeb3b1ef8",
+  "code-a-coller.txt": "4f7a683a5f9f143eaec893de51067aad66057cf4aa91d489d118aed47d3c8bb6",
   "copie.js": "92ec943dafea206f158b68fd7c469ef92c8d3139c1cb2570ca6914b758c18c4b"
  }
 }

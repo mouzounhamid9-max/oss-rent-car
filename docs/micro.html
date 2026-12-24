@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Micro</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;padding:20px;box-sizing:border-box;text-align:center;background:#f4f4f2;color:#1c1c1e}button{font:600 19px system-ui,sans-serif;border:0;border-radius:10px;padding:16px 40px;background:#b3122a;color:#fff;cursor:pointer}p{margin:0;max-width:20em}[hidden]{display:none}</style></head>
+<body><p id="t" role="status">Autorisez le micro si le navigateur le demande.</p><button id="b" hidden>Terminer</button>
+<script>
+// Fenêtre du micro. La page Google ne peut pas l'utiliser elle-même.
+// Le son est rendu à la page qui a ouvert cette fenêtre, et à elle seule. Il n'est ni gardé ni envoyé ailleurs.
+'use strict';
+const t = document.getElementById('t'), b = document.getElementById('b'), dire = x => { t.textContent = x; };
+const PERMIS = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$|^http:\/\/127\.0\.0\.1:\d+$/;
+let origine = '', cle = '', fini = false;
+addEventListener('message', e => { if (origine || e.source !== opener || !PERMIS.test(e.origin) || !e.data || e.data.oss !== 'bonjour') return; origine = e.origin; cle = String(e.data.cle); enregistrer(); });
+if (opener) { opener.postMessage({ oss: 'pret' }, '*'); setTimeout(() => { if (!origine) dire('Fermez cette fenêtre et appuyez encore sur « Parler ».'); }, 6000); } else dire('Ouvrez cette fenêtre depuis l\'application, avec « Parler ».');
+async function enregistrer() {
+  let flux; try { flux = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { return dire(e.name === 'NotFoundError' ? 'Aucun micro sur cet appareil. Fermez cette fenêtre et écrivez la phrase.' : 'Le micro est refusé. Autorisez-le avec l\'icône à gauche de l\'adresse, puis fermez cette fenêtre et recommencez.'); }
+  const l = [], r = new MediaRecorder(flux); r.ondataavailable = e => { if (e.data.size) l.push(e.data); };
+  r.onstop = () => { if (fini) return; fini = true; flux.getTracks().forEach(x => x.stop()); opener.postMessage({ oss: 'son', cle, son: new Blob(l, { type: r.mimeType }) }, origine); dire('Envoyé à l\'application.'); b.hidden = true; setTimeout(() => close(), 150); };
+  r.start(); dire('Parlez maintenant.'); b.hidden = false; b.focus(); b.onclick = () => { if (r.state !== 'inactive') r.stop(); }; setTimeout(b.onclick, 60000);
+}
+</script></body></html>
