@@ -1,0 +1,9 @@
+{
+ "numero": 1,
+ "le": "2026-12-24",
+ "note": "Première version par GitHub",
+ "fichiers": {
+  "code-a-coller.txt": "8f9837cd776bfd498c771e7cb0bb9b20a250a76c608995b08a2ba0aa4cc8efda",
+  "copie.js": "92ec943dafea206f158b68fd7c469ef92c8d3139c1cb2570ca6914b758c18c4b"
+ }
+}
