@@ -1,9 +1,9 @@
 {
- "numero": 2,
+ "numero": 3,
  "le": "2026-12-24",
- "note": "Commande vocale et dictée dans les cases",
+ "note": "Voix sur Android par l'enregistreur du téléphone",
  "fichiers": {
-  "code-a-coller.txt": "c817a771e68785b3134ca5271fb4b1d4be4a3450def3d8a384ec182299e94b9b",
+  "code-a-coller.txt": "d7a933b8169c307e0cd7845b523903351beb8d9fa2098754d8d1dfddeb3b1ef8",
   "copie.js": "92ec943dafea206f158b68fd7c469ef92c8d3139c1cb2570ca6914b758c18c4b"
  }
 }
