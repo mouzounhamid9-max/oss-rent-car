@@ -1,9 +1,9 @@
 {
- "numero": 6,
+ "numero": 7,
  "le": "2026-12-25",
- "note": "Charges réparties sur les 12 mois",
+ "note": "Reprise de fichiers : retrait d'une ligne",
  "fichiers": {
-  "code-a-coller.txt": "3d6e0f1462648d412aba3327a143c46c550170fd5a96f85aca06271bca73562f",
+  "code-a-coller.txt": "22c69d5bd7d8be25812a7b052206a5d8895e8f4f7160957aa061c1af2332e2c5",
   "copie.js": "92ec943dafea206f158b68fd7c469ef92c8d3139c1cb2570ca6914b758c18c4b"
  }
 }
