@@ -1,9 +1,9 @@
 {
- "numero": 4,
- "le": "2026-12-24",
- "note": "Voix sur PC et téléphone par la fenêtre du micro",
+ "numero": 5,
+ "le": "2026-12-25",
+ "note": "Reprise de montants relevés dans des fichiers",
  "fichiers": {
-  "code-a-coller.txt": "4f7a683a5f9f143eaec893de51067aad66057cf4aa91d489d118aed47d3c8bb6",
+  "code-a-coller.txt": "93d03cddb864ab95fdef907cb3c8421354c1822ba64ab1f49a85ae9b6d59bd83",
   "copie.js": "92ec943dafea206f158b68fd7c469ef92c8d3139c1cb2570ca6914b758c18c4b"
  }
 }
