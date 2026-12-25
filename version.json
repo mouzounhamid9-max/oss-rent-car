@@ -1,9 +1,9 @@
 {
- "numero": 7,
+ "numero": 8,
  "le": "2026-12-25",
- "note": "Reprise de fichiers : retrait d'une ligne",
+ "note": "Comptabilité : une année de plus",
  "fichiers": {
-  "code-a-coller.txt": "22c69d5bd7d8be25812a7b052206a5d8895e8f4f7160957aa061c1af2332e2c5",
+  "code-a-coller.txt": "407b05260f8f537f5756e7f8186fe0d58c2a319e5dbbd38aba94bc2e99f56bad",
   "copie.js": "92ec943dafea206f158b68fd7c469ef92c8d3139c1cb2570ca6914b758c18c4b"
  }
 }
